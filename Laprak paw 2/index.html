@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <meta name="description" content="Ruang Studi, dashboard sederhana untuk merencanakan tugas kuliah dan menjaga ritme belajar.">
+  <title>Ruang Studi — Planner Kuliah</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#dashboard" aria-label="Ruang Studi, beranda">
+        <span class="brand-mark" aria-hidden="true">r.</span>
+        <span>ruang<span class="brand-light">studi</span></span>
+      </a>
+
+      <div class="sidebar-label">RUANG KERJA</div>
+      <nav class="navigation">
+        <a class="nav-link is-current" href="#dashboard"><span class="nav-icon" aria-hidden="true">▦</span> Ringkasan</a>
+        <a class="nav-link" href="#task-section"><span class="nav-icon" aria-hidden="true">☷</span> Semua tugas</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-spark" aria-hidden="true">✳</span>
+        <p>Langkah kecil yang konsisten tetap membawa kamu jauh.</p>
+        <span class="note-caption">CATATAN HARI INI</span>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="avatar" aria-hidden="true">S</span>
+        <span><strong>Mahasiswa</strong><small>Semester berjalan</small></span>
+        <span class="footer-dot" aria-hidden="true"></span>
+      </div>
+    </aside>
+
+    <main id="dashboard" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Dashboard <span>/</span> Ringkasan</div>
+        <div class="today-label"><span class="today-dot" aria-hidden="true"></span><time id="today-date"></time></div>
+      </header>
+
+      <section class="welcome-row" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow">RUANG BELAJAR PRIBADIMU</p>
+          <h1 id="welcome-title">Hari ini, lebih <em>terarah.</em></h1>
+          <p class="welcome-copy">Satu hal pada satu waktu. Kamu pasti bisa.</p>
+        </div>
+        <button class="button button-primary" id="add-task-button" type="button"><span aria-hidden="true">＋</span> Tambah tugas</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan tugas">
+        <article class="stat-panel stat-total">
+          <div class="stat-heading"><span>Total tugas</span><span class="stat-glyph" aria-hidden="true">↗</span></div>
+          <div class="stat-value" id="total-count">0</div>
+          <div class="stat-foot">Tugas yang tercatat</div>
+        </article>
+        <article class="stat-panel stat-active">
+          <div class="stat-heading"><span>Belum selesai</span><span class="stat-glyph" aria-hidden="true">◷</span></div>
+          <div class="stat-value" id="active-count">0</div>
+          <div class="stat-foot">Satu per satu, ya</div>
+        </article>
+        <article class="stat-panel stat-done">
+          <div class="stat-heading"><span>Selesai</span><span class="stat-glyph" aria-hidden="true">✓</span></div>
+          <div class="stat-value" id="done-count">0</div>
+          <div class="stat-foot"><span id="completion-copy">Awal yang baik</span><span class="mini-progress"><span id="progress-bar"></span></span></div>
+        </article>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="task-section" id="task-section" aria-labelledby="tasks-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">RUANG KERJA</p>
+              <h2 id="tasks-title">Daftar tugas</h2>
+            </div>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Cari tugas..." aria-label="Cari tugas"></label>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter tugas">
+            <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Berjalan</button>
+            <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Selesai</button>
+            <span class="task-count-label" id="visible-count"></span>
+          </div>
+
+          <div class="task-list" id="task-list" aria-live="polite"></div>
+        </section>
+
+        <aside class="right-rail" aria-label="Inspirasi dan progres">
+          <section class="quote-panel" aria-labelledby="quote-title">
+            <div class="quote-topline"><span class="quote-mark" aria-hidden="true">“</span><span class="quote-tag">JEDA SEJENAK</span></div>
+            <h2 id="quote-title">Satu langkah kecil hari ini lebih berarti daripada rencana besar yang tertunda.</h2>
+            <div class="quote-attribution" id="quote-author">— Pengingat untuk diri sendiri</div>
+            <button class="quote-refresh" id="quote-refresh" type="button" aria-label="Muat kutipan baru" title="Muat kutipan baru">↻</button>
+          </section>
+
+          <section class="focus-panel" aria-labelledby="focus-title">
+            <div class="focus-heading"><span class="focus-icon" aria-hidden="true">◎</span><h2 id="focus-title">Fokus minggu ini</h2></div>
+            <div class="focus-figure"><span id="focus-percent">0%</span><span>tugas selesai</span></div>
+            <div class="focus-track" role="progressbar" aria-label="Progres penyelesaian tugas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="focus-bar"></span></div>
+            <p id="focus-caption">Mulai dari satu tugas pertama.</p>
+          </section>
+
+          <div class="privacy-note"><span aria-hidden="true">⌑</span><p>Daftar tugasmu tersimpan di perangkat ini.</p></div>
+        </aside>
+      </div>
+      <footer class="page-footer">Dibuat untuk menemani perjalanan kuliahmu <span aria-hidden="true">·</span> <span id="footer-year"></span></footer>
+    </main>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">DAFTAR TUGAS</p><h2 id="dialog-title">Tambah tugas</h2></div>
+        <button class="icon-button" id="close-dialog" type="button" aria-label="Tutup">×</button>
+      </div>
+      <label class="field-label" for="task-title">Nama tugas</label>
+      <input class="form-control" id="task-title" name="title" maxlength="100" required placeholder="Contoh: Laporan praktikum basis data">
+      <label class="field-label" for="task-course">Mata kuliah <span class="optional">OPSIONAL</span></label>
+      <input class="form-control" id="task-course" name="course" maxlength="60" placeholder="Contoh: Pemrograman Web">
+      <div class="form-row">
+        <div><label class="field-label" for="task-due">Tenggat</label><input class="form-control" id="task-due" name="dueDate" type="date"></div>
+        <div><label class="field-label" for="task-priority">Prioritas</label><select class="form-control" id="task-priority" name="priority"><option value="low">Santai</option><option value="medium" selected>Sedang</option><option value="high">Penting</option></select></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-quiet" id="cancel-dialog" type="button">Batal</button><button class="button button-primary" type="submit" id="save-task-button">Simpan tugas</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
