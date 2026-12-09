@@ -1,0 +1,1 @@
+Konfigurasi Alembic generik untuk Pyramid. Jalankan: alembic -c development.ini upgrade head

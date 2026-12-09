@@ -1,0 +1,2 @@
+include *.txt *.ini *.md
+recursive-include books_api *.ini *.mako
