@@ -1,6 +1,0 @@
-.book-filter { margin-bottom: 16px; }
-.search-input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 999px; font: inherit; box-sizing: border-box; }
-.search-input:focus { outline: none; border-color: var(--primary); }
-.filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip { padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font: inherit; font-size: .85rem; }
-.chip-active { background: var(--primary); color: #fff; border-color: var(--primary); }
