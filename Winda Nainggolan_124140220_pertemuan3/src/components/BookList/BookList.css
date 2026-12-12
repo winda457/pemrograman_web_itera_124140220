@@ -1,0 +1,11 @@
+.book-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.book-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card); padding: 14px 18px; border-radius: 12px; box-shadow: var(--shadow); }
+.book-info h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.book-info p { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+.badge { font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.badge-milik { background: #dcfce7; color: #166534; }
+.badge-baca { background: #fef3c7; color: #92400e; }
+.badge-beli { background: #dbeafe; color: #1e40af; }
+.book-actions { display: flex; gap: 6px; }
+.empty-state { text-align: center; color: var(--muted); padding: 32px 0; }
+@media (max-width: 520px) { .book-item { flex-direction: column; align-items: flex-start; } }
