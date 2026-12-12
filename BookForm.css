@@ -1,0 +1,11 @@
+.book-form { background: var(--card); padding: 20px; border-radius: 14px; box-shadow: var(--shadow); }
+.book-form h2 { margin: 0 0 14px; font-size: 1.15rem; }
+.form-group { display: flex; flex-direction: column; margin-bottom: 14px; }
+.form-group label { font-weight: 600; margin-bottom: 6px; font-size: .9rem; }
+.form-group input, .form-group select {
+  padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font: inherit; background: #fff;
+}
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+.input-error { border-color: var(--danger) !important; background: #fff5f5 !important; }
+.error-text { color: var(--danger); font-size: .8rem; margin-top: 4px; }
+.form-actions { display: flex; gap: 8px; }

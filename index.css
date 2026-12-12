@@ -1,0 +1,10 @@
+:root {
+  --primary: #4f46e5; --danger: #dc2626; --card: #fff; --border: #d1d5db;
+  --muted: #6b7280; --shadow: 0 2px 8px rgba(0,0,0,.08);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+body { margin: 0; background: #f3f4f6; color: #111827; }
+.btn { padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 600; font-size: .85rem; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-secondary { background: #e5e7eb; color: #111827; }
+.btn-danger { background: #fee2e2; color: var(--danger); }
